@@ -1,224 +1,30 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>CSMY_Settings.json</h1>
-<p><code>CSMY_Settings.json</code> is the server settings file for <strong>CSM Mission Framework</strong>. Each feature reads its own section from this one shared file.</p>
-<h2>Contents</h2>
-<ul>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#where-the-file-goes">Where the file goes</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#how-the-file-works">How the file works</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#full-example">Full example</a></li>
-<li><strong>Respawn &amp; Teleport</strong>
-<ul>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#respawn">Respawn</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#beaconteleport">BeaconTeleport</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#deathscreen">DeathScreen</a></li>
-</ul></li>
-<li><strong>Unconscious Players</strong>
-<ul>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#nounconsciousrespawn">NoUnconsciousRespawn</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#unconsciouscomms">UnconsciousComms</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#keepweaponunconscious">KeepWeaponUnconscious</a></li>
-</ul></li>
-<li><strong>Player Experience</strong>
-<ul>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#thirdpersonrestriction">ThirdPersonRestriction</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#equipmentbreak">EquipmentBreak</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#weaponslotrestriction">WeaponSlotRestriction</a></li>
-</ul></li>
-<li><strong>World Management</strong>
-<ul>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#garbagecollection">GarbageCollection</a></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#safezonebodycleanup">SafezoneBodyCleanup</a></li>
-</ul></li>
-<li><strong>Game Master Tools</strong>
-<ul>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#qrf">QRF</a></li>
-</ul></li>
-<li><a href="https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#troubleshooting">Troubleshooting</a></li>
-</ul>
-<hr>
-<h2>Where the file goes</h2>
-<pre><code>&lt;server profile folder&gt;/CSMY/CSMY_Settings.json
-</code></pre>
-<p>In script this path is <code>$profile:CSMY/CSMY_Settings.json</code>. The profile folder is the one set with the server's <code>-profile</code> launch parameter.</p>
-<p>Only the server reads the file. Players don't need a copy. Settings that clients need, such as the third-person rules, are sent to them automatically, including to players who join mid-mission.</p>
-<h2>How the file works</h2>
-<ul>
-<li><strong>One section per feature.</strong> Each feature reads only its own top-level section. Sections can be in any order.</li>
-<li><strong>Everything is optional.</strong> If a section is missing, that feature uses its built-in defaults. If a key is missing or invalid, that key uses its default.</li>
-<li><strong>Restart to apply changes.</strong> Settings are read once, when the server or scenario starts.</li>
-<li><strong>Use plain JSON.</strong> Comments (<code>//</code>) and trailing commas aren't allowed. A syntax error makes <strong>every</strong> feature fall back to its defaults, and the server log shows a <code>Failed to parse</code> / <code>Could not parse</code> error.</li>
-<li><strong>When the file doesn't exist yet</strong>, Beacon Teleport and QRF each create it with their own section of defaults. Other features never write to the file. If the file exists but a section is missing, add that section yourself; nothing will add it for you.</li>
-<li><strong>Lists in text form.</strong> Settings that take several values in one text string, such as <code>Whitelist</code> and <code>RadioKeywords</code>, are <strong>comma-separated</strong>, e.g. <code>"Rifle_M16, 9C5C20FB0E01E64F"</code>.</li>
-</ul>
-<hr>
-<h2>Full example</h2>
-<p>This is every section with its default values. Copy it as a starting point and change only what you need.</p>
-<pre><code class="language-json">{
-  "Respawn": {
-    "WavesEnabled": true,
-    "WaveIntervalSeconds": 120,
-    "MinWaitSeconds": 15,
-    "DeployWindowSeconds": 20,
-    "AutoRespawn": true
-  },
-  "BeaconTeleport": {
-    "CycleDurationSeconds": 600,
-    "OpenDurationSeconds": 60,
-    "RingFactionKey": "US",
-    "RingEvent": "SOUND_CSMY_PHONE_RING",
-    "RingIntervalSeconds": 4,
-    "SameFactionOnly": true,
-    "LandingRadiusMeters": 10,
-    "TeleportCooldownSeconds": 5
-  },
-  "DeathScreen": {
-    "Enabled": true,
-    "Title": "KILLED IN ACTION",
-    "ShowCauseOfDeath": true,
-    "ShowInjuries": true,
-    "ShowSeverity": true,
-    "HideHealedInjuries": true,
-    "MaxInjuries": 8,
-    "ShowQuote": true,
-    "Quotes": [
-      "War is hell.|William T. Sherman",
-      "No plan survives first contact with the enemy.|After Helmuth von Moltke"
-    ],
-    "DisplaySeconds": 10,
-    "FadeInSeconds": 1,
-    "FadeOutSeconds": 2,
-    "BackgroundOpacity": 0.85,
-    "Font": "",
-    "DelaySeconds": 0.2,
-    "Debug": false
-  },
-  "NoUnconsciousRespawn": {
-    "Enabled": true,
-    "HintText": "You can't do that while unconscious."
-  },
-  "UnconsciousComms": {
-    "BlockVON": true,
-    "BlockChat": true,
-    "ShowChatHint": true,
-    "ChatHintText": "You can't use chat while unconscious."
-  },
-  "KeepWeaponUnconscious": {
-    "Enabled": true,
-    "PlayersOnly": true,
-    "RestoreWindowSeconds": 3.0,
-    "Log": false
-  },
-  "ThirdPersonRestriction": {
-    "Enabled": true,
-    "AllowCommander": true,
-    "AllowTurrets": false,
-    "CommanderSeatKeywords": "commander",
-    "ShowHint": true,
-    "HintText": "Third person is only available to pilots, copilots, drivers and commanders.",
-    "LogSeatNames": false
-  },
-  "EquipmentBreak": {
-    "Enabled": true,
-    "IncludeAI": false,
-    "EquippedOnly": true,
-    "RadioBreakChance": 30,
-    "BackpackRadioBreakChance": 0,
-    "BinocularsBreakChance": 30,
-    "BrokenRadioPrefab": "",
-    "BrokenBackpackRadioPrefab": "",
-    "BrokenBinocularsPrefab": "",
-    "BrokenHintText": "That item is broken beyond repair",
-    "HintDurationSeconds": 4,
-    "SafezoneOverride": true,
-    "SafezoneBreakChance": 100,
-    "RadioKeywords": "",
-    "BinocularsKeywords": "",
-    "DelaySeconds": 0.5,
-    "Debug": false
-  },
-  "WeaponSlotRestriction": {
-    "Enabled": true,
-    "SlotType": "primary",
-    "SlotNumber": 2,
-    "AllowedWeaponTypes": "WT_ROCKETLAUNCHER",
-    "Whitelist": "",
-    "PlayersOnly": true,
-    "MoveToInventory": true,
-    "ShowHint": true,
-    "HintText": "Your second weapon slot is for launchers only. The weapon was moved out of it.",
-    "LogWeapons": false
-  },
-  "GarbageCollection": {
-    "Enabled": true,
-    "KeepAliveVehicles": true,
-    "KeepDestroyedVehicles": true,
-    "KeepAliveStaticWeapons": true,
-    "KeepDestroyedStaticWeapons": true,
-    "SweepIntervalSeconds": 10
-  },
-  "SafezoneBodyCleanup": {
-    "Enabled": true,
-    "IncludeAI": false,
-    "DelaySeconds": 0,
-    "Debug": false
-  },
-  "QRF": {
-    "CheckIntervalSeconds": 2,
-    "CountUnconscious": false,
-    "ClearanceMeters": 25,
-    "NotifyGameMasters": true,
-    "DebugLog": false
-  }
-}
-</code></pre>
-<blockquote>
-<p>The built-in quote list has 14 quotes. The example shows only two. Leave <code>Quotes</code> out to keep the built-in list, or set your own list to replace it.</p>
-</blockquote>
-<hr>
-<h1>Respawn &amp; Teleport</h1>
-<h2>Respawn</h2>
-<p>Wave respawn. Dead players wait for the next shared wave and deploy together, instead of each running their own timer.</p>
-<p>Waves run on a fixed cycle that starts from the first death. A player who dies joins the next wave that's at least <code>MinWaitSeconds</code> away. The vanilla deploy-menu countdown shows the time to that wave.</p>
-
-Key | Type | Default | What it does
--- | -- | -- | --
-WavesEnabled | true/false | true | Turns wave respawns on. When false, players use the normal vanilla respawn timer.
-WaveIntervalSeconds | number | 120 | Seconds between waves.
-MinWaitSeconds | number | 15 | Minimum time a player stays dead before joining a wave. If the next wave is sooner than this, they wait for the one after.
-DeployWindowSeconds | number | 20 | How long after a wave players have to deploy. Anyone who misses it waits for the next wave. 0 = no limit.
-AutoRespawn | true/false | true | Deploys players automatically when their wave comes, as if they had pressed Deploy.
-
-
-<p>Each feature logs its loaded values at startup with a tag such as <code>[CSMY_Respawn]</code> or <code>[CSMY_QRF]</code>. Search the server log for <code>CSMY</code> to see what was read.</p></body></html><!--EndFragment-->
-</body>
-</html># CSMY_Settings.json
+# CSMY_Settings.json
 
 `CSMY_Settings.json` is the server settings file for **CSM Mission Framework**. Each feature reads its own section from this one shared file.
 
 ## Contents
 
-- [[Where the file goes](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#where-the-file-goes)](#where-the-file-goes)
-- [[How the file works](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#how-the-file-works)](#how-the-file-works)
-- [[Full example](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#full-example)](#full-example)
-- **[Respawn](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#respawn) & Teleport**
+- [Where the file goes](#where-the-file-goes)
+- [How the file works](#how-the-file-works)
+- [Full example](#full-example)
+- **Respawn & Teleport**
   - [Respawn](#respawn)
-  - [[BeaconTeleport](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#beaconteleport)](#beaconteleport)
-  - [[DeathScreen](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#deathscreen)](#deathscreen)
+  - [BeaconTeleport](#beaconteleport)
+  - [DeathScreen](#deathscreen)
 - **Unconscious Players**
-  - [[NoUnconsciousRespawn](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#nounconsciousrespawn)](#nounconsciousrespawn)
-  - [[UnconsciousComms](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#unconsciouscomms)](#unconsciouscomms)
-  - [[KeepWeaponUnconscious](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#keepweaponunconscious)](#keepweaponunconscious)
+  - [NoUnconsciousRespawn](#nounconsciousrespawn)
+  - [UnconsciousComms](#unconsciouscomms)
+  - [KeepWeaponUnconscious](#keepweaponunconscious)
 - **Player Experience**
-  - [[ThirdPersonRestriction](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#thirdpersonrestriction)](#thirdpersonrestriction)
-  - [[EquipmentBreak](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#equipmentbreak)](#equipmentbreak)
-  - [[WeaponSlotRestriction](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#weaponslotrestriction)](#weaponslotrestriction)
+  - [ThirdPersonRestriction](#thirdpersonrestriction)
+  - [EquipmentBreak](#equipmentbreak)
+  - [WeaponSlotRestriction](#weaponslotrestriction)
 - **World Management**
-  - [[GarbageCollection](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#garbagecollection)](#garbagecollection)
-  - [[SafezoneBodyCleanup](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#safezonebodycleanup)](#safezonebodycleanup)
+  - [GarbageCollection](#garbagecollection)
+  - [SafezoneBodyCleanup](#safezonebodycleanup)
 - **Game Master Tools**
-  - [[QRF](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#qrf)](#qrf)
-- [[Troubleshooting](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#troubleshooting)](#troubleshooting)
+  - [QRF](#qrf)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -588,7 +394,7 @@ Server-wide settings for the **CSM QRF Marker** and **CSM QRF Backup**. Each mar
 | Nothing I change has any effect | Look in the server log for `Failed to parse` or `Could not parse`. A single JSON syntax error, such as a missing comma, a trailing comma or a `//` comment, makes every feature use its defaults. Paste the file into a JSON validator to find it. |
 | One feature ignores its settings | Look in the server log for `No "<Section>" section`. Check the section name's spelling and capitals: names are case-sensitive and must match this page exactly. |
 | Changes don't show up | Restart the server or scenario. Settings are only read at start. |
-| The file only has a `BeaconTeleport` or `QRF` section | The server created it because it didn't exist. Add the other sections from the [[full example](https://claude.ai/chat/4ab97bff-2f4a-4c2a-8f98-698dd9690d5b#full-example)](#full-example). |
+| The file only has a `BeaconTeleport` or `QRF` section | The server created it because it didn't exist. Add the other sections from the [full example](#full-example). |
 | Third person doesn't work for anyone | Set `disableThirdPerson` to `false` in the server config. |
 
 Each feature logs its loaded values at startup with a tag such as `[CSMY_Respawn]` or `[CSMY_QRF]`. Search the server log for `CSMY` to see what was read.
