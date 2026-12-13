@@ -386,15 +386,3 @@ Server-wide settings for the **CSM QRF Marker** and **CSM QRF Backup**. Each mar
 | `DebugLog` | true/false | `false` | Logs every enemy count to the console. Use it for testing only. |
 
 ---
-
-## Troubleshooting
-
-| Problem | Check |
-|---|---|
-| Nothing I change has any effect | Look in the server log for `Failed to parse` or `Could not parse`. A single JSON syntax error, such as a missing comma, a trailing comma or a `//` comment, makes every feature use its defaults. Paste the file into a JSON validator to find it. |
-| One feature ignores its settings | Look in the server log for `No "<Section>" section`. Check the section name's spelling and capitals: names are case-sensitive and must match this page exactly. |
-| Changes don't show up | Restart the server or scenario. Settings are only read at start. |
-| The file only has a `BeaconTeleport` or `QRF` section | The server created it because it didn't exist. Add the other sections from the [full example](#full-example). |
-| Third person doesn't work for anyone | Set `disableThirdPerson` to `false` in the server config. |
-
-Each feature logs its loaded values at startup with a tag such as `[CSMY_Respawn]` or `[CSMY_QRF]`. Search the server log for `CSMY` to see what was read.
